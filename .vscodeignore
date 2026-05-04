@@ -1,0 +1,6 @@
+test/
+vendor/
+node_modules/
+.git/
+bun.lock
+package-lock.json
