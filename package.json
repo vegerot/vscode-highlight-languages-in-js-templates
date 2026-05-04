@@ -4,6 +4,8 @@
   "description": "Syntax highlighting for html``, css``, and js`` tagged template literals in JavaScript/TypeScript files",
   "version": "0.0.1",
   "publisher": "vegerot",
+  "repository": {"type": "git", "url": "https://github.com/vegerot/vscode-highlight-languages-in-js-templates"},
+  "license": "AGPL-3.0-only",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -12,18 +14,6 @@
   ],
   "contributes": {
     "grammars": [
-      {
-        "scopeName": "source.js",
-        "path": "./vendor/JavaScript.tmLanguage.json"
-      },
-      {
-        "scopeName": "text.html.basic",
-        "path": "./vendor/html.tmLanguage.json"
-      },
-      {
-        "scopeName": "source.css",
-        "path": "./vendor/css.tmLanguage.json"
-      },
       {
         "scopeName": "inline.template-literals",
         "path": "./syntaxes/template-literals.json",
@@ -42,7 +32,8 @@
     ]
   },
   "scripts": {
-    "test": "vscode-tmgrammar-test 'test/**/*.test.js'"
+    "test": "vscode-tmgrammar-test -g vendor/JavaScript.tmLanguage.json -g vendor/html.tmLanguage.json -g vendor/css.tmLanguage.json 'test/**/*.test.js'",
+    "build": "vsce package"
   },
   "devDependencies": {
     "vscode-tmgrammar-test": "^0.1.3"
